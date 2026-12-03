@@ -81,66 +81,119 @@
 .event-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
   background: #ffffff;
   border: 1px solid #e0e0e0;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
-  min-width: 0;
-  margin: 0;
 }
 
-.event-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.event-card-image-link {
   display: block;
 }
 
+.event-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
 .event-card-body {
-  padding: 1.25rem 1.5rem;
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.85rem;
+  padding: 1.1rem 1.2rem;
 }
 
-.event-card h3 {
+.event-card .event-card-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
   line-height: 1.3;
-}
-
-.event-card h3 a {
-  color: rgba(8, 113, 36, 0.884);
-  text-decoration: none;
-}
-
-.event-card h2 {
   text-align: left;
+}
+
+.event-card-title a {
+  color: #1a3a83;
   text-decoration: none;
 }
 
-.event-card p {
+.event-card-title a:hover {
+  text-decoration: underline;
+}
+
+.event-card-description {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0;
-  color: #444;
-  font-size: 0.95rem;
+  color: #555;
+  font-size: 0.92rem;
   line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.event-card-meta {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-card-meta li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+  color: #444;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.event-card-meta svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.05rem;
+  color: #2857c6;
+}
+
+.event-card-meta span,
+.event-card-meta time {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .event-card .event-status {
-  font-weight: 600;
-  margin: 0;
+  align-self: flex-start;
+  margin: auto 0 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .event-card .event-status.free {
-  color: #2e7d32;
+  background: #e8f5e9;
+  color: #246b2a;
 }
 
 .event-card .event-status.paid {
-  color: #c62828;
+  background: #fff0ed;
+  color: #a93226;
 }
 
 form,
