@@ -72,3 +72,14 @@ The API defaults to port `3000`; Vite defaults to port `5173`. The client uses `
 - Avoid modifying files outside the project.
 - Explain potentially destructive operations
   before executing them.
+
+## Planning and Implementation
+
+- Use a planning-first approach for complex features,
+  architectural changes, and significant refactoring.
+- Analyze the existing implementation before proposing changes.
+- Identify affected files, layers, and dependencies.
+- Consider security, performance, and maintainability.
+- Define acceptance criteria and verification procedures.
+- Request approval before implementing significant changes.
+- Avoid unnecessary planning for simple, low-risk tasks.
