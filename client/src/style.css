@@ -252,11 +252,7 @@ a {
   background-color: #f8d7da;
 }
 
-.event {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+
 /* Orders page */
 .orders-page {
   max-width: 800px;
@@ -313,7 +309,7 @@ a {
 
 .eventImage {
   width: 100%;
-  max-height: 200px;
+  max-height: min(52vw, 480px);
   object-fit: cover;
   border-radius: 8px;
   display: block;
@@ -339,10 +335,13 @@ a {
 
 /* Purchase Form */
 .purchase-form {
-  /* border-top: 1px solid #ddd; */
-  padding-top: 1.5rem;
-  margin: 0 auto;
-  padding-left: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .purchase-form h3 {
@@ -352,8 +351,9 @@ a {
 
 .tickets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1rem;
+  align-items: stretch;
 }
 
 .ticket-card {
@@ -1099,9 +1099,13 @@ const eventData = {
 }
 
 .event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 2rem 1.5rem;
 }
 
 .eventSection {
@@ -1116,6 +1120,21 @@ const eventData = {
     box-shadow 0.2s ease;
   padding: 20px 20px 20px 20px;
   line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .event {
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .eventSection,
+  .purchase-form {
+    padding: 1.25rem;
+  }
+
+  .eventImage {
+    min-height: 180px;
+  }
 }
 
 
