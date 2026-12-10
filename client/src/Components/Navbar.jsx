@@ -1,64 +1,63 @@
 import { NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/inTownLogo.png";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
-
-  // Hide while scrolling down, reveal while scrolling up (and at the very top).
-  useEffect(() => {
-    function onScroll() {
-      const y = window.scrollY;
-      if (y < 10 || y < lastY.current) {
-        setHidden(false);
-      } else if (y > lastY.current) {
-        setHidden(true);
-      }
-      lastY.current = y;
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header id="navbar" className={hidden ? "navbar-hidden" : ""}>
+    <header id="navbar">
       <div className="brand">
-      <img
-        className="navbarImage"
-        src={logo}
-        // src = "../assets/events.jpg"
-      />
-      <span className="brandName"><h1>Town</h1><h5>Events</h5></span>
+        <img className="navbarImage" src={logo} alt="inTown Events" />
+        <div className="brandName">
+          <h1>Town</h1>
+          <span>Events</span>
+        </div>
       </div>
-      
-      <nav id="navlinks">
-        <NavLink className="links" to="/">
+
+      <button
+        className="nav-menu-toggle"
+        type="button"
+        aria-controls="navlinks"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className="nav-menu-icon" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span>{menuOpen ? "Close" : "Menu"}</span>
+      </button>
+
+      <nav id="navlinks" className={menuOpen ? "navlinks-open" : ""} aria-label="Main navigation">
+        <NavLink className="links" to="/" onClick={closeMenu}>
           Home
         </NavLink>
         {user ? (
           <>
-            <NavLink className="links" to="/my-events">
+            <NavLink className="links" to="/my-events" onClick={closeMenu}>
               My Events
             </NavLink>
-            <NavLink className="links" to="/orders">
+            <NavLink className="links" to="/orders" onClick={closeMenu}>
               My Tickets
             </NavLink>
-            <NavLink className="links" to="/account">
+            <NavLink className="links" to="/account" onClick={closeMenu}>
               Profile
             </NavLink>
-            <a id="logout" href="#" onClick={() => logout()}>
+            <button className="nav-logout" type="button" onClick={() => { logout(); closeMenu(); }}>
               Log out
-            </a>
+            </button>
           </>
         ) : (
           <>
-            <NavLink className="links" to="/register">
+            <NavLink className="links" to="/register" onClick={closeMenu}>
               Register
             </NavLink>
-            <NavLink className="links" to="/login">
+            <NavLink className="links" to="/login" onClick={closeMenu}>
               Login
             </NavLink>
           </>

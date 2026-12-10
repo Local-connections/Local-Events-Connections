@@ -208,75 +208,74 @@ a {
 }
 
 #navbar {
-    position: sticky;
+  position: sticky;
   top: 0;
   z-index: 100;
-  background: white;
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #dee2e6;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #dee2e6;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  background-color: white;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  border-radius: 12px;
-  transition: transform 0.3s ease;
-}
-
-#navbar.navbar-hidden {
-  transform: translateY(-120%);
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(25, 16, 36, 0.08);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
 .navbarImage {
-  height: 8rem;
-  border-radius: 60px;
-  padding: 0.25rem;
-  border: 2px solid #6666663b;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid #e4ddea;
   object-fit: cover;
 }
 
 .brandName {
-  font-size: 2.5rem;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  text-align: center;
-  margin: 0;
+  color: #310762;
+  line-height: 1.05;
 }
 
-.branchName h5 h1 {
+.brandName h1 {
   margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.brandName span {
+  display: block;
+  margin-top: 0.15rem;
+  color: #62586c;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /*navbar links*/
 #navlinks {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  margin-top: auto;
-  font-family: Georgia, 'Times New Roman', Times, serif
+  gap: 0.35rem;
+  font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 .links {
   text-decoration: none;
   color: #495057;
-  font-weight: 500;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  font-weight: 600;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
   transition:
     background-color 0.2s,
     color 0.2s;
@@ -289,22 +288,62 @@ a {
 
 .links.active {
   background-color: #d6dbfa;
+  color: #310762;
 }
 
-#logout {
+.nav-logout {
+  border: 0;
+  background: transparent;
   cursor: pointer;
   color: #dc3545;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
   transition: background-color 0.2s;
 }
 
-#logout:hover {
+.nav-logout:hover {
   background-color: #f8d7da;
 }
 
+.nav-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d8cfe1;
+  border-radius: 9px;
+  background: #fff;
+  color: #310762;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.nav-menu-toggle:focus-visible,
+#navlinks a:focus-visible,
+.nav-logout:focus-visible {
+  outline: 3px solid rgba(107, 63, 160, 0.35);
+  outline-offset: 2px;
+}
+
+.nav-menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.nav-menu-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: currentColor;
+}
 
 /* Orders page */
 .orders-page {
@@ -523,19 +562,53 @@ a {
 /* Responsnsive */
 @media (max-width: 600px) {
   #navbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0.5rem 1rem;
+    width: 100%;
+    min-height: 64px;
+    padding: 0.45rem 1rem;
+    border-radius: 0 0 10px 10px;
+    flex-wrap: wrap;
   }
 
-  .brand {
-    justify-content: center;
+  .navbarImage {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .brandName h1 {
+    font-size: 1.2rem;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
   }
 
   #navlinks {
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.5rem 0 0.25rem;
+    border-top: 1px solid #eeeaf2;
+  }
+
+  #navlinks.navlinks-open {
+    display: flex;
+  }
+
+  #navlinks .links,
+  #navlinks .nav-logout {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+  }
+
+  #navlinks .nav-logout {
+    justify-content: flex-start;
   }
 }
 
