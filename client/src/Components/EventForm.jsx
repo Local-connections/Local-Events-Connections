@@ -109,140 +109,151 @@ export default function EventForm({
 
   return (
     <form className="event-form" onSubmit={handleSubmit}>
-      <div className="form-group">
-        <label htmlFor="title">Title</label>
-        <input
-          id="title"
-          type="text"
-          name="title"
-          defaultValue={initialData.title || ""}
-          required
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="description">Description</label>
-        <textarea
-          id="description"
-          name="description"
-          defaultValue={initialData.description || ""}
-          required
-        />
-      </div>
-
-      <div className="form-group">
-  <label>Event Categories</label>
-
-    <div className="category-options">
-      {categoriesList.map((category) => (
-        <label key={category.id} className="category-choice">
-          <input
-            type="checkbox"
-            value={category.id}
-            checked={selectedCategories.includes(category.id)}
-            onChange={() => handleCategoryChange(category.id)}
-          />
-
-          <span>{category.name}</span>
-        </label>
-      ))}
-    </div>
-  </div>
-
-      <div className="form-row">
-        <div className="form-group">
-          <label htmlFor="event_date">Event Date</label>
-          <input
-            id="event_date"
-            type="date"
-            name="event_date"
-            defaultValue={
-              initialData.event_date
-                ? initialData.event_date.slice(0, 10)
-                : ""
-            }
-            required
-          />
+      <section className="event-form-section" aria-labelledby="event-details-heading">
+        <div className="event-form-section-heading">
+          <span className="event-form-step">1</span>
+          <div>
+            <h2 id="event-details-heading">Event details</h2>
+            <p>Give your event a clear name and description.</p>
+          </div>
         </div>
 
         <div className="form-group">
-          <label htmlFor="event_time">Event Time</label>
+          <label htmlFor="title">Event name</label>
           <input
-            id="event_time"
-            type="time"
-            name="event_time"
-            defaultValue={
-              initialData.event_time
-                ? initialData.event_time.slice(0, 5)
-                : ""
-            }
-            required
-          />
-        </div>
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="address">Address</label>
-        <input
-          id="address"
-          type="text"
-          name="address"
-          defaultValue={initialData.address || ""}
-          required
-        />
-      </div>
-
-      <div className="location-row">
-        <div className="form-group">
-          <label htmlFor="city">City</label>
-          <input
-            id="city"
+            id="title"
             type="text"
-            name="city"
-            defaultValue={initialData.city || ""}
+            name="title"
+            defaultValue={initialData.title || ""}
+            placeholder="e.g. Downtown Summer Market"
+            autoComplete="off"
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="state">State</label>
-          <input
-            id="state"
-            type="text"
-            name="state"
-            defaultValue={initialData.state || ""}
+          <label htmlFor="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            defaultValue={initialData.description || ""}
+            placeholder="What can guests expect? Include useful details about the event."
             required
           />
         </div>
 
+        <fieldset className="category-fieldset">
+          <legend>Categories <span>(choose any that fit)</span></legend>
+          <div className="category-options">
+            {categoriesList.map((category) => (
+              <label key={category.id} className="category-choice">
+                <input
+                  type="checkbox"
+                  value={category.id}
+                  checked={selectedCategories.includes(category.id)}
+                  onChange={() => handleCategoryChange(category.id)}
+                />
+                <span>{category.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </section>
+
+      <section className="event-form-section" aria-labelledby="event-schedule-heading">
+        <div className="event-form-section-heading">
+          <span className="event-form-step">2</span>
+          <div>
+            <h2 id="event-schedule-heading">Date and time</h2>
+            <p>When should guests arrive?</p>
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="event_date">Event date</label>
+            <input
+              id="event_date"
+              type="date"
+              name="event_date"
+              defaultValue={initialData.event_date ? initialData.event_date.slice(0, 10) : ""}
+              required
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="event_time">Start time</label>
+            <input
+              id="event_time"
+              type="time"
+              name="event_time"
+              defaultValue={initialData.event_time ? initialData.event_time.slice(0, 5) : ""}
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="event-form-section" aria-labelledby="event-location-heading">
+        <div className="event-form-section-heading">
+          <span className="event-form-step">3</span>
+          <div>
+            <h2 id="event-location-heading">Location</h2>
+            <p>Add the address guests should use.</p>
+          </div>
+        </div>
         <div className="form-group">
-          <label htmlFor="zip">ZIP Code</label>
+          <label htmlFor="address">Street address or venue</label>
           <input
-            id="zip"
+            id="address"
             type="text"
-            name="zip"
-            defaultValue={initialData.zip || ""}
+            name="address"
+            defaultValue={initialData.address || ""}
+            autoComplete="street-address"
+            placeholder="e.g. 123 Main Street or Riverfront Park"
             required
           />
         </div>
-      </div>
+        <div className="location-row">
+          <div className="form-group">
+            <label htmlFor="city">City</label>
+            <input id="city" type="text" name="city" defaultValue={initialData.city || ""} autoComplete="address-level2" required />
+          </div>
+          <div className="form-group">
+            <label htmlFor="state">State</label>
+            <input id="state" type="text" name="state" defaultValue={initialData.state || ""} autoComplete="address-level1" required />
+          </div>
+          <div className="form-group">
+            <label htmlFor="zip">ZIP code</label>
+            <input id="zip" type="text" name="zip" defaultValue={initialData.zip || ""} autoComplete="postal-code" inputMode="numeric" required />
+          </div>
+        </div>
+      </section>
 
-      <div className="form-group">
-        <label htmlFor="image_url">Image URL</label>
-        <input
-          id="image_url"
-          type="text"
-          name="image_url"
-          defaultValue={initialData.image_url || ""}
-          placeholder="https://example.com/image.jpg"
-        />
-      </div>
+      <section className="event-form-section" aria-labelledby="event-image-heading">
+        <div className="event-form-section-heading">
+          <span className="event-form-step">4</span>
+          <div>
+            <h2 id="event-image-heading">Event image <span>(optional)</span></h2>
+            <p>Add a link to an image that represents your event.</p>
+          </div>
+        </div>
+        <div className="form-group">
+          <label htmlFor="image_url">Image URL</label>
+          <input
+            id="image_url"
+            type="url"
+            name="image_url"
+            defaultValue={initialData.image_url || ""}
+            placeholder="https://example.com/image.jpg"
+            inputMode="url"
+          />
+        </div>
+      </section>
 
-      <div className="event-type-section">
-        <p>Event Type</p>
-
+      <fieldset className="event-type-section">
+        <legend>5. Admission</legend>
+        <p>Is this event free or will guests need to buy a ticket?</p>
         <div className="event-type-options">
-          <label className="event-type-choice">
+          <label className={`event-type-choice ${isFree === true ? "selected" : ""}`}>
             <input
               type="radio"
               name="event_type"
@@ -251,10 +262,9 @@ export default function EventForm({
               onChange={() => setIsFree(true)}
               required
             />
-            <span>Free Event</span>
+            <span><strong>Free event</strong><small>No ticket price</small></span>
           </label>
-
-          <label className="event-type-choice">
+          <label className={`event-type-choice ${isFree === false ? "selected" : ""}`}>
             <input
               type="radio"
               name="event_type"
@@ -263,17 +273,17 @@ export default function EventForm({
               onChange={() => setIsFree(false)}
               required
             />
-            <span>Paid Event</span>
+            <span><strong>Paid event</strong><small>Set ticket options below</small></span>
           </label>
         </div>
-      </div>
+      </fieldset>
 
       {isFree === false && (
-        <div className="ticket-section">
+        <section className="ticket-section" aria-labelledby="ticket-section-heading">
           <div className="ticket-section-header">
             <div>
-              <h3>Ticket Information</h3>
-              <p>Add the ticket options available for this event.</p>
+              <h2 id="ticket-section-heading">Ticket options</h2>
+              <p>Add a name, price, and available quantity for each option.</p>
             </div>
 
             <button
@@ -295,6 +305,7 @@ export default function EventForm({
                     className="remove-ticket-btn"
                     type="button"
                     onClick={() => removeTicketType(index)}
+                    aria-label={`Remove ticket type ${index + 1}`}
                   >
                     Remove
                   </button>
@@ -303,8 +314,9 @@ export default function EventForm({
 
               <div className="ticket-input-row">
                 <div className="form-group">
-                  <label>Ticket Name</label>
+                  <label htmlFor={`ticket-name-${index}`}>Ticket name</label>
                   <input
+                    id={`ticket-name-${index}`}
                     type="text"
                     value={ticket.name}
                     onChange={(event) =>
@@ -320,8 +332,9 @@ export default function EventForm({
                 </div>
 
                 <div className="form-group">
-                  <label>Price</label>
+                  <label htmlFor={`ticket-price-${index}`}>Price per ticket</label>
                   <input
+                    id={`ticket-price-${index}`}
                     type="number"
                     value={ticket.price}
                     onChange={(event) =>
@@ -339,8 +352,9 @@ export default function EventForm({
                 </div>
 
                 <div className="form-group">
-                  <label>Quantity</label>
+                  <label htmlFor={`ticket-quantity-${index}`}>Available quantity</label>
                   <input
+                    id={`ticket-quantity-${index}`}
                     type="number"
                     value={ticket.quantity}
                     onChange={(event) =>
@@ -359,7 +373,7 @@ export default function EventForm({
               </div>
             </div>
           ))}
-        </div>
+        </section>
       )}
 
       <button className="event-submit-btn" type="submit">
