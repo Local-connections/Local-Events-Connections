@@ -1091,64 +1091,179 @@ const eventData = {
 }
 /*My Events*/
 .my-events-page {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.my-events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.my-events-header h2 {
+  margin: 0;
+  color: #310762;
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+  font-family: cursive;
+}
+
+.my-events-header p {
+  margin: 0.35rem 0 0;
+  color: #5c5c68;
+}
+
+.create-event-button,
+.manage-event-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-weight: 650;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.create-event-button {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #310762;
+  color: #fff;
+}
+
+.create-event-button:hover {
+  background: #4b1685;
+  transform: translateY(-1px);
+}
+
+.create-event-button svg,
+.manage-event-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+}
+
+.my-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 1.25rem;
 }
 
 .my-event-item {
-  text-align: center;
-  margin-bottom: 2rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e0e9;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(35, 20, 55, 0.08);
 }
 
-.my-events-page > a > button {
-  display: block;
-  margin: 1rem auto 3rem auto;
-  padding: 0.6rem 1.5rem;
-  background: #007bff;
-  color: #fff;
-  border: none;
-  border-radius: 15px;
-  cursor: pointer;
-  font-size: 2rem;
+.my-event-item .event-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.my-events-page > a > button:hover {
-  background: #0056b3;
+.my-event-item .event-card-image-link {
+  height: 190px;
 }
 
-/* Manage Event button */
-.my-event-item > a > button {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.5rem 1.25rem;
-  background: #424242; /* green for manage */
-  color: #fff;
-  font-size: 1.25rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9rem;
+.my-event-item .event-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
-.my-event-item > a > button:hover {
-  background: #218838;
+.my-event-actions {
+  padding: 0 1rem 1rem;
 }
 
-.event-divider {
-  margin: 0 auto 1.5rem auto;
-  border: 5px solid #b7b7b7;
-  border-radius: 5px;
-  width: 80%;
-}
-
-.my-events-page h2 {
-  text-align: center;
+.manage-event-button {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d8cbe8;
+  border-radius: 9px;
+  background: #f7f3fc;
   color: #310762;
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  letter-spacing: -0.5px;
-  font-family: cursive;
+}
+
+.manage-event-button:hover {
+  background: #eee5f8;
+}
+
+.manage-event-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-events-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed #d5c9e2;
+  border-radius: 14px;
+  background: #fbf9fd;
+  text-align: center;
+}
+
+.my-events-empty-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee5f8;
+  color: #4b1685;
+}
+
+.my-events-empty-icon svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.my-events-empty h3 {
+  margin: 1rem 0 0.25rem;
+  color: #310762;
+}
+
+.my-events-empty p {
+  margin: 0 0 1.25rem;
+  color: #5c5c68;
+}
+
+@media (max-width: 600px) {
+  .my-events-page {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .my-events-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-events-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .my-event-item .event-card-image-link {
+    height: 170px;
+  }
 }
 
 .event {
