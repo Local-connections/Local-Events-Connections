@@ -1483,3 +1483,343 @@ const eventData = {
 .github-link:hover {
   text-decoration: underline;
 }
+
+/* Create and edit event form improvements */
+.event-page {
+  box-sizing: border-box;
+  padding: 2rem 1rem 4rem;
+}
+
+.event-page h1 {
+  margin-bottom: 1.25rem;
+  color: #310762;
+}
+
+.event-form {
+  box-sizing: border-box;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #e7e2ed;
+}
+
+.event-form label {
+  max-width: none;
+}
+
+.event-form-section {
+  margin: 0 0 1.75rem;
+  padding: 0 0 1.25rem;
+  border: 0;
+  border-bottom: 1px solid #eeeaf2;
+}
+
+.event-form-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.event-form-section-heading h2,
+.ticket-section-header h2 {
+  margin: 0;
+  color: #310762;
+  font-size: 1.2rem;
+}
+
+.event-form-section-heading p,
+.ticket-section-header p {
+  margin: 0.25rem 0 0;
+  color: #62616b;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.event-form-section-heading h2 span {
+  color: #62616b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.event-form-step {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee5f8;
+  color: #310762;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.event-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.event-form .form-group label,
+.category-fieldset legend {
+  color: #292532;
+  font-size: 0.95rem;
+}
+
+.event-form input:not([type="checkbox"]):not([type="radio"]),
+.event-form textarea {
+  min-height: 48px;
+  border-color: #cfcbd6;
+  background: #fff;
+  font: inherit;
+}
+
+.event-form input:focus,
+.event-form textarea:focus {
+  border-color: #6b3fa0;
+  outline: 3px solid rgba(107, 63, 160, 0.16);
+  outline-offset: 1px;
+}
+
+.event-form textarea {
+  min-height: 130px;
+}
+
+.category-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.category-fieldset legend {
+  margin-bottom: 0.65rem;
+  font-weight: 650;
+}
+
+.category-fieldset legend span {
+  color: #62616b;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.category-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.event-form .category-choice {
+  width: auto;
+  max-width: none;
+  display: flex;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #d8d2e0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.event-form .category-choice:has(input:checked) {
+  border-color: #6b3fa0;
+  background: #f2ebf9;
+  color: #310762;
+}
+
+.event-form .category-choice input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 1rem;
+  accent-color: #6b3fa0;
+}
+
+.event-type-section {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid #e2dce9;
+  background: #fbf9fd;
+}
+
+.event-type-section legend {
+  padding: 0 0.35rem;
+  color: #310762;
+  font-weight: 700;
+}
+
+.event-type-section > p {
+  margin: 0 0 0.8rem;
+  color: #62616b;
+  font-size: 0.92rem;
+}
+
+.event-form .event-type-section .event-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.event-form .event-type-section .event-type-choice {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 76px;
+  padding: 0.85rem;
+  border: 1px solid #d8d2e0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.event-form .event-type-section .event-type-choice.selected {
+  border-color: #6b3fa0;
+  background: #f2ebf9;
+  box-shadow: 0 0 0 1px #6b3fa0;
+}
+
+.event-form .event-type-section .event-type-choice > span {
+  display: flex;
+  width: auto;
+  max-width: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  white-space: normal;
+}
+
+.event-form .event-type-section .event-type-choice input[type="radio"] {
+  width: 1.15rem;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 1.15rem;
+  accent-color: #6b3fa0;
+}
+
+.event-type-choice small {
+  color: #62616b;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.ticket-section {
+  margin: 0 0 1.5rem;
+}
+
+.ticket-section-header {
+  margin-bottom: 0.9rem;
+}
+
+.add-ticket-btn,
+.remove-ticket-btn {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  color: #310762;
+  font-weight: 650;
+}
+
+.ticket-form-card {
+  padding: 1rem;
+  border-color: #e1dce7;
+  background: #fbfafd;
+}
+
+.ticket-card-header {
+  margin-bottom: 0.75rem;
+}
+
+.ticket-card-header h4 {
+  color: #310762;
+}
+
+.event-submit-btn {
+  min-height: 50px;
+  margin-top: 0.5rem;
+  background: #310762;
+  font-size: 1rem;
+}
+
+.event-submit-btn:hover {
+  background: #4b1685;
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .event-page {
+    padding: 1.25rem 0.75rem 3rem;
+  }
+
+  .event-page h1 {
+    padding: 0 0.25rem;
+    font-size: 1.7rem;
+  }
+
+  .event-form {
+    width: 100%;
+    margin: 0;
+    padding: 1.1rem 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  .event-form-section {
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.95rem;
+  }
+
+  .event-form .form-group {
+    margin-bottom: 0.9rem;
+  }
+
+  .form-row,
+  .location-row,
+  .ticket-input-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .event-form .event-type-section .event-type-options {
+    grid-template-columns: 1fr;
+  }
+
+  .event-form .event-type-section .event-type-choice {
+    min-height: 68px;
+  }
+
+  .ticket-section-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ticket-section-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .add-ticket-btn {
+    flex: 0 0 auto;
+  }
+
+  .ticket-form-card {
+    padding: 0.85rem;
+  }
+
+  .event-submit-btn {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .ticket-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
